@@ -1,0 +1,41 @@
+{
+  "name": "customer-acquisition-cost-calculator",
+  "version": "1.0.0",
+  "description": "Finds the most a business can pay in ads for a new customer, a lead and a click from its margin and 12-month repeat purchases, and compares it with the actual paid CAC.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Stanislav Pirogov (https://staspirogov.pro/about/)",
+  "homepage": "https://staspirogov.pro/tools/customer-acquisition-cost-calculator/",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "customer-acquisition-cost",
+    "cac",
+    "unit-economics",
+    "marketing-calculator",
+    "ppc"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

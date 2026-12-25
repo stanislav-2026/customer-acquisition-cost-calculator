@@ -1,0 +1,172 @@
+{
+  "percentUnit": "percentage points on 0..100 scale for rates, 3 means 3%",
+  "tolerance": {
+    "absolute": 0.000001,
+    "relative": 1e-9
+  },
+  "cases": [
+    {
+      "id": "CAC-01",
+      "input": {
+        "currency": "USD",
+        "order_value": 1000,
+        "gross_margin_pct": 40,
+        "orders_12m": 1.5,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 3,
+        "customers": 20,
+        "shipping": 0,
+        "fees_returns_pct": 0,
+        "monthly_fee": 0,
+        "income_tax_pct": 0,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution_12m": 600,
+          "max_paid_cac": 180,
+          "first_order_limit": 120,
+          "max_cpl": 36,
+          "max_cpc": 1.08,
+          "budget_limit": 3600,
+          "profit_after_marketing": 8400
+        }
+      }
+    },
+    {
+      "id": "CAC-02",
+      "input": {
+        "currency": "USD",
+        "order_value": 1000,
+        "gross_margin_pct": 40,
+        "orders_12m": 1.5,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 3,
+        "customers": 20,
+        "shipping": 30,
+        "fees_returns_pct": 5,
+        "monthly_fee": 0,
+        "income_tax_pct": 0,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution_12m": 480,
+          "max_paid_cac": 144,
+          "max_cpl": 28.8,
+          "max_cpc": 0.864
+        }
+      }
+    },
+    {
+      "id": "CAC-03",
+      "input": {
+        "currency": "USD",
+        "order_value": 1000,
+        "gross_margin_pct": 40,
+        "orders_12m": 1.5,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 3,
+        "customers": 20,
+        "shipping": 0,
+        "fees_returns_pct": 0,
+        "monthly_fee": 300,
+        "income_tax_pct": 0,
+        "ad_share_pct": 30,
+        "actual_spend": 3000,
+        "actual_new_customers": 15
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "actual_paid_cac": 200,
+          "actual_cac_with_fee": 220,
+          "max_paid_cac": 180,
+          "profit_after_marketing": 8100
+        }
+      }
+    },
+    {
+      "id": "CAC-04",
+      "input": {
+        "currency": "USD",
+        "order_value": 1000,
+        "gross_margin_pct": 40,
+        "orders_12m": 1.5,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 3,
+        "customers": 20,
+        "shipping": 0,
+        "fees_returns_pct": 0,
+        "monthly_fee": 0,
+        "income_tax_pct": 0,
+        "ad_share_pct": 30,
+        "actual_spend": 3000,
+        "actual_new_customers": 0
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "actual_paid_cac": null
+        },
+        "warnings": [
+          "NO_NEW_CUSTOMERS"
+        ]
+      }
+    },
+    {
+      "id": "CAC-05",
+      "input": {
+        "currency": "USD",
+        "order_value": 1000,
+        "gross_margin_pct": 40,
+        "orders_12m": 1.5,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 3,
+        "customers": 20,
+        "shipping": 450,
+        "fees_returns_pct": 0,
+        "monthly_fee": 0,
+        "income_tax_pct": 0,
+        "ad_share_pct": 30
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution_12m": -75,
+          "max_paid_cac": 0,
+          "max_cpl": 0,
+          "max_cpc": 0
+        },
+        "warnings": [
+          "NON_POSITIVE_CONTRIBUTION"
+        ]
+      }
+    },
+    {
+      "id": "CAC-06",
+      "input": {
+        "currency": "USD",
+        "order_value": 1000,
+        "gross_margin_pct": 40,
+        "orders_12m": 1.5,
+        "close_rate_pct": 20,
+        "conversion_rate_pct": 3,
+        "customers": 20,
+        "shipping": 0,
+        "fees_returns_pct": 0,
+        "monthly_fee": 0,
+        "income_tax_pct": 0,
+        "ad_share_pct": 110
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "OUT_OF_RANGE"
+        }
+      }
+    }
+  ]
+}
